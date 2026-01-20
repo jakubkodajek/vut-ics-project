@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"  
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"  
+           xmlns:converters="clr-namespace:TuneHub.App.Converters"  
+           xmlns:playlist="clr-namespace:TuneHub.App.Views.Components.Playlist"  
+           x:Class="TuneHub.App.Views.Components.Playlist.AllSongsView"  
+           x:Name="Root">
+
+    <Grid>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Padding="0,40,0,20">
+
+                <Image
+                    Grid.Column="0"
+                    Source="library_icon.png"
+                    HeightRequest="250"
+                    WidthRequest="250"
+                    Aspect="AspectFill"
+                    VerticalOptions="Center"
+                    Margin="0,0,20,0"/>
+
+                <Grid
+                    Grid.Column="1"
+                    VerticalOptions="Fill"
+                    HeightRequest="250">
+                    <VerticalStackLayout VerticalOptions="End" Spacing="5">
+                        <Label
+                            Text="All Songs"
+                            FontSize="60"
+                            FontAttributes="Bold"
+                            TextColor="LightGray"
+                            LineBreakMode="TailTruncation" />
+                        <Label
+                            Text="One playlist with all the songs from every playlist you've made."
+                            FontSize="20"
+                            TextColor="LightGray"
+                            LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Grid>
+
+            <playlist:AddTrackButton
+                Grid.Row="1"
+                Icon="add_icon.png"
+                ButtonBackgroundColor="#e2bf00"
+                Command="{Binding AddTrackCommand}" />
+
+            <Grid
+                Grid.Row="2"
+                ColumnDefinitions="3*,2*,2*,1*"
+                Padding="0,0"
+                Margin="0,20,0,00"
+                RowSpacing="0">
+
+                <Label
+                    Text="Title"
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    TextColor="Gray"
+                    FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SortByTitleCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label
+                    Text="Artist"
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    TextColor="Gray"
+                    FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SortByArtistCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label
+                    Text="Category"
+                    Grid.Column="2"
+                    FontAttributes="Bold"
+                    TextColor="Gray"
+                    FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SortByCategoryCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label
+                    Text="Duration"
+                    Grid.Column="3"
+                    FontAttributes="Bold"
+                    TextColor="Gray"
+                    HorizontalOptions="Center"
+                    FontSize="14">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SortByDurationCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+            <BoxView
+                Grid.Row="3"
+                HeightRequest="2"
+                BackgroundColor="#444444"/>
+
+            <ScrollView Grid.Row="4" Margin="0,10,0,0">
+                <VerticalStackLayout Spacing="10">
+
+                    <CollectionView
+                        ItemsSource="{Binding AllTracks}"
+                        Margin="0"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedListTrack}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <playlist:TrackListItem
+                                    Title="{Binding Name}"
+                                    Artists="{Binding Artist}"
+                                    Category="{Binding Category}"
+                                    Duration="{Binding Duration}"
+                                    Icon="{Binding ArtUrl}"/>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentView>

@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:TuneHub.App.ViewModels"
+             xmlns:converters="clr-namespace:TuneHub.App.Converters"
+             xmlns:sidebar="clr-namespace:TuneHub.App.Views.Components.Sidebar"
+             xmlns:playlist="clr-namespace:TuneHub.App.Views.Components.Playlist"
+             xmlns:track="clr-namespace:TuneHub.App.Views.Components.Track"
+             xmlns:playlistModels="clr-namespace:TuneHub.BL.Models.Playlist;assembly=TuneHub.BL"
+             x:Class="TuneHub.App.Views.MainPage"
+           >
+
+    <Grid ColumnDefinitions="300, 1, *, 1, 400" RowDefinitions="*">
+
+        <!-- Sidebar -->
+        <Grid
+            Grid.Column="0"
+            BackgroundColor="#1E1E1E"
+            Padding="20"
+            RowDefinitions="Auto, Auto, Auto, Auto, Auto, *">
+
+            <Label
+                Grid.Row="0"
+                Text="Library"
+                TextColor="White"
+                Margin="10"
+                FontAttributes="Bold"
+                FontSize="30"/>
+                    
+
+            <Button
+                Grid.Row="1"
+                Text="All Songs"
+                Command="{Binding AllSongsCommand}"
+                BackgroundColor="#333333"
+                TextColor="White"
+                HeightRequest="70"
+                HorizontalOptions="Fill"
+                FontSize="30"
+                CornerRadius="10"
+                Margin="0,5"/>
+
+            <!-- Horizontal divider -->
+            <BoxView
+                Grid.Row="2"
+                HeightRequest="1"
+                BackgroundColor="#444444"
+                Margin="-20,10" />
+
+            <Label
+                Grid.Row="3"
+                Text="Playlists"
+                TextColor="White"
+                FontAttributes="Bold"
+                Margin="10"
+                FontSize="30"/>
+
+
+            <sidebar:AddPlaylistButton
+                Grid.Row="4"
+                Icon="add_icon.png"
+                ButtonBackgroundColor="#e2bf00"
+                Margin="0,5"
+                Command="{Binding ShowCreateFormCommand}"/>
+
+            <!-- List of playlists -->
+            <CollectionView
+                Grid.Row="5"
+                ItemsSource="{Binding Playlists}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedPlaylist}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <sidebar:PlaylistSidebarItem
+                            Text="{Binding Name}" 
+                            Icon="{Binding ArtUrl}"
+                            ButtonBackgroundColor="#333333"
+                            FontSize="14"/>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+
+
+        <!-- Vertical divider -->
+        <BoxView
+            Grid.Column="1"
+            WidthRequest="1"
+            BackgroundColor="#444444" />
+
+
+        <!-- Playlist detail + user icon and search box -->
+        <Grid
+            Grid.Column="2"
+            Padding="20"
+            RowDefinitions="Auto, *"
+            BackgroundColor="#1E1E1E">
+            
+            <!-- User icon and search box -->
+            <playlist:PlaylistHeader
+                Grid.Row="0"
+                UserAvatar="user_icon.png"
+                SearchText="{Binding SearchQuery}"
+                IsSearchEnabled="{Binding IsSearchEnabled}"/>
+
+            <!-- Dynamic current view -->
+            <ContentView Grid.Row="1"   
+                      Content="{Binding CurrentView, Converter={StaticResource ViewTypeToViewConverter}}" />
+        </Grid>
+
+
+
+        <!-- Vertical divider -->
+        <BoxView
+            Grid.Column="3"
+            WidthRequest="1"
+            BackgroundColor="#444444" />
+
+        <!-- Track detail -->
+        <Grid
+            Grid.Column="4"
+            BackgroundColor="#1E1E1E"
+            Padding="20">
+
+            <ContentView Content="{Binding CurrentTrackView, Converter={StaticResource TrackViewTypeToViewConverter}}" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

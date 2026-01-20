@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TuneHub.App.Views.Components.Track.TrackSelectedView"
+             x:Name="Root">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image
+                Source="{Binding SelectedTrackDetail.ArtUrl}"
+                HeightRequest="250"
+                Aspect="AspectFill"
+                BackgroundColor="#444"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="{Binding SelectedTrackDetail.Name}"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="{Binding SelectedTrackDetail.Artist}"
+                FontSize="18"
+                TextColor="LightGray"
+                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Label
+                    Text="{Binding SelectedTrackDetail.Category}"
+                    FontSize="14"
+                    TextColor="White" />
+                <Label
+                    Text="•"
+                    TextColor="White"
+                    FontSize="14" />
+                <Label
+                    Text="{Binding SelectedTrackDetail.Duration}"
+                    FontSize="14"
+                    TextColor="White" />
+            </HorizontalStackLayout>
+
+            <Label
+                Text="{Binding SelectedTrackDetail.Url}"
+                FontSize="14"
+                TextColor="#e2bf00"
+                HorizontalOptions="Center">
+                   <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                        Command="{Binding OpenUrlCommand}"
+                        CommandParameter="{Binding SelectedTrackDetail.Url}" />
+                    </Label.GestureRecognizers>
+            </Label>
+
+            <Label
+                Text="{Binding SelectedTrackDetail.Description}"
+                FontSize="16"
+                TextColor="White"
+                LineBreakMode="WordWrap"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center" />
+
+            <VerticalStackLayout
+                Spacing="10"
+                Padding="10"
+                Margin="0,10,0,0"
+                HorizontalOptions="Center">
+
+                <Button
+                    Text="Edit"
+                    Command="{Binding EditTrackCommand}"
+                    BackgroundColor="#e2bf00"
+                    TextColor="White"
+                    WidthRequest="200" />
+
+                <Button
+                    Text="Add to playlist"
+                    Command="{Binding AddToPlaylistCommand}"
+                    BackgroundColor="#e2bf00"
+                    TextColor="White"
+                    WidthRequest="200" />
+
+                <Button
+                    Text="Delete"
+                    Command="{Binding DeleteTrackCommand}"
+                    BackgroundColor="#F44336"
+                    TextColor="White"
+                    WidthRequest="200" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

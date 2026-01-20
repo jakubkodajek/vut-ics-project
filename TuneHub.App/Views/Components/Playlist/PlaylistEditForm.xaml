@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TuneHub.App.Views.Components.Playlist.PlaylistEditForm"
+             x:Name="Root">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Edit Playlist"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Playlist Name"
+                Text="{Binding EditPlaylistName}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Editor
+                Placeholder="Description"
+                Text="{Binding EditPlaylistDescription}"
+                AutoSize="TextChanges"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Art Image URL"
+                Text="{Binding EditPlaylistArtUrl}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Button
+                Text="Save Changes"
+                BackgroundColor="#e2bf00"
+                TextColor="Black"
+                Command="{Binding UpdatePlaylistCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

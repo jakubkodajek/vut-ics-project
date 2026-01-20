@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TuneHub.App.Views.Components.Playlist.PlaylistCreateForm"
+             x:Name="Root">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Create New Playlist"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Playlist Name"
+                Text="{Binding NewPlaylistName}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Editor
+                Placeholder="Description"
+                Text="{Binding NewPlaylistDescription}"
+                AutoSize="TextChanges"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Art Image URL"
+                Text="{Binding NewPlaylistArtUrl}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Button
+                Text="Create"
+                BackgroundColor="#e2bf00"
+                TextColor="Black"
+                Command="{Binding CreatePlaylistCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

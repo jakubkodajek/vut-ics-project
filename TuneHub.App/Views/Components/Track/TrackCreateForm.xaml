@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TuneHub.App.Views.Components.Track.TrackCreateForm"
+             x:Name="Root">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="Add New Track"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Track Name"
+                Text="{Binding NewTrackName}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Editor
+                Placeholder="Description"
+                Text="{Binding NewTrackDescription}"
+                AutoSize="TextChanges"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Art URL"
+                Text="{Binding NewTrackArtUrl}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Artist"
+                Text="{Binding NewTrackArtist}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Duration (e.g. 3.5)"
+                Text="{Binding NewTrackDuration}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White"
+                Keyboard="Numeric" />
+
+            <Picker
+                Title="Category"
+                ItemsSource="{Binding AvailableCategories}"
+                SelectedItem="{Binding SelectedCategory}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Entry
+                Placeholder="Track URL"
+                Text="{Binding NewTrackUrl}"
+                BackgroundColor="#2a2a2a"
+                TextColor="White" />
+
+            <Button
+                Text="Add Track"
+                BackgroundColor="#e2bf00"
+                TextColor="Black"
+                Command="{Binding CreateTrackCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

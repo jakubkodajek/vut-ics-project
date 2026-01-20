@@ -1,0 +1,36 @@
+namespace TuneHub.DAL.Enums;
+
+public enum Category
+{
+    Pop,
+    Rock,
+    Jazz,
+    Blues,
+    Classical,
+    HipHop,
+    Rap,
+    Reggae,
+    Country,
+    Electronic,
+    House,
+    Techno,
+    Trance,
+    Dubstep,
+    Metal,
+    Punk,
+    Folk,
+    RnB,
+    Soul,
+    Funk,
+    Latin,
+    KPop,
+    JPop,
+    Opera,
+    Ska,
+    Gospel,
+    Ambient,
+    Indie,
+    Grunge,
+    Synthwave,
+    Others
+}
