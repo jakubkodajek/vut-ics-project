@@ -1,3 +1,9 @@
+# vut-ics-project
+
+Team project for the ICS (C# Seminar) course at FIT VUT. TuneHub is a .NET MAUI multimedia playlist manager with separate DAL, BL and App layers and tests.
+
+The original course assignment (in Czech) follows.
+
 # ICS projekt
 
 ## Důležité upozornění
